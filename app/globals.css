@@ -20,7 +20,7 @@
 /* Keep batch insertion controls directly after the last product. */
 .batch-items .batch-toolbar{margin-top:18px;margin-bottom:0;padding-top:18px;padding-bottom:0;border-top:1px solid #e1e8f3;border-bottom:0}
 
-.manufacturer-common{margin-top:22px;padding:18px;border:1px solid #dce5f3;border-radius:8px;background:#f4f7fc}.manufacturer-common h3{font-size:1rem;font-weight:600;color:#36557d;margin-bottom:16px}.manufacturer-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}.manufacturer-actions button{font-size:.875rem}.manufacturer-actions .field-hint{flex:1;min-width:230px;line-height:1.6}.manufacturer-dialog{max-width:1060px!important;width:calc(100vw - 30px)!important}.manufacturer-scroll{max-height:52vh;overflow:auto}.manufacturer-table{min-width:730px;table-layout:fixed}.manufacturer-table th:nth-child(1){width:38%}.manufacturer-table th:nth-child(2){width:25%}.manufacturer-table th:nth-child(3){width:26%}.manufacturer-table th:nth-child(4){width:11%}.manufacturer-table th{background:#edf3fc;color:#547094;font-size:.875rem}.manufacturer-table td{vertical-align:top}.manufacturer-table input{background:white}.manufacturer-footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.manufacturer-error{white-space:pre-line;max-height:18vh;overflow:auto}.batch-bottom>div{flex-wrap:wrap}
+.manufacturer-common{margin-top:22px;padding:18px;border:1px solid #dce5f3;border-radius:8px;background:#f4f7fc}.manufacturer-common h3{font-size:1rem;font-weight:600;color:#36557d;margin-bottom:16px}.manufacturer-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}.manufacturer-actions button{font-size:.875rem}.manufacturer-actions .field-hint{flex:1;min-width:230px;line-height:1.6}.manufacturer-dialog{max-width:1060px!important;width:calc(100vw - 30px)!important}.manufacturer-table{min-width:730px;table-layout:fixed}.manufacturer-table th:nth-child(1){width:38%}.manufacturer-table th:nth-child(2){width:25%}.manufacturer-table th:nth-child(3){width:26%}.manufacturer-table th:nth-child(4){width:11%}.manufacturer-table th{background:#edf3fc;color:#547094;font-size:.875rem}.manufacturer-table td{vertical-align:top}.manufacturer-table input{background:white}.manufacturer-footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.manufacturer-error{white-space:pre-line;max-height:18vh;overflow:auto}.batch-bottom>div{flex-wrap:wrap}
 
 /* Keep the paste dialog controls reachable even with a full spreadsheet. */
 .paste-dialog {
@@ -47,3 +47,27 @@
   font: 13px/1.55 monospace;
 }
 .paste-dialog .notice { margin-bottom: 0; }
+
+.manufacturer-dialog {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: clamp(14px, 3vmin, 24px);
+  overflow: auto;
+}
+.manufacturer-dialog [data-slot=dialog-title] { padding-right: 1.5rem; }
+.manufacturer-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.manufacturer-body .field-hint { margin-bottom: 10px; }
+.manufacturer-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
+.portal-sequence { background: #f4f7fc; border: 1px solid #dce5f3; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.portal-sequence summary { color: #36557d; cursor: pointer; font-weight: 600; font-size: .9375rem; }
+.portal-sequence p, .portal-sequence legend, .portal-sequence label { font-size: .875rem; }
+.portal-sequence p { margin-top: 10px; line-height: 1.5; }
+.portal-sequence fieldset { display: flex; flex-wrap: wrap; gap: 6px 18px; border: 0; padding: 0; margin: 12px 0; }
+.portal-sequence legend, .portal-sequence-controls label { font-weight: 600; margin: 0 0 6px; }
+.portal-sequence fieldset label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: normal; cursor: pointer; }
+.portal-sequence-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; }
+.portal-sequence-controls input { max-width: 12rem; }
+.portal-sequence-controls button { height: 43px; }
+.sequence-preview { color: #36557d; }
+.sequence-error { color: #972f40; }
