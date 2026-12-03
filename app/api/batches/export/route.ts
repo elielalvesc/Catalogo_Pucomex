@@ -6,7 +6,7 @@ import {serializeProduct,validateProduct,today} from '@/lib/catalog';
 export async function POST(request:Request){try{
  const parsed=batchInput.safeParse(await request.json());if(!parsed.success)return Response.json({error:'O lote deve conter de 1 a 100 itens com dados válidos.'},{status:400});
  const b=parsed.data;const schema=await getSchema(b.ncm);
- if(!schema.live&&schema.date!==today())return Response.json({error:'Não foi possível obter uma base oficial atualizada. Clique em Atualizar atributos da NCM ao lado de Gerar JSON e tente novamente. Se a consulta continuar indisponível, aguarde alguns instantes. O lote permanece salvo.'},{status:422});
+ if(schema.date!==today())return Response.json({error:'Não foi possível obter uma base oficial atualizada. Clique em Atualizar atributos da NCM ao lado de Gerar JSON e tente novamente. Se a consulta continuar indisponível, aguarde alguns instantes. O lote permanece salvo.'},{status:422});
  const items=normalizeItems(b);const issues=items.flatMap((p,index)=>validateProduct(p,schema).map(message=>({index,message})));
  if(issues.length)return Response.json({error:'Existem pendências no lote.',issues,errors:issues.map(x=>`Item ${x.index+1}: ${x.message}`)},{status:422});
  const updatedAt=new Date().toISOString();const db=getBinding();
